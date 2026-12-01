@@ -3,7 +3,7 @@
 export type Stage = "Up next" | "Planned" | "Later";
 
 export const availableToday: string[] = [
-  "Your own help centre address, like yourname.gethelpfolder.com",
+  "Your own help centre address, like yourname.productfolder.com",
   "Search across titles and articles that forgives small typos",
   "Collections in your order, with contents lists, breadcrumbs and Previous / Next links",
   "Old links redirect automatically when an article moves",

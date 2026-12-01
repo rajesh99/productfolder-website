@@ -1,10 +1,10 @@
-# Helpfolder — Current features
+# ProductFolder — Current features
 
 **As of:** 2026-12-01 · **Point of view:** the people who use the website, not the code.
 
-Helpfolder is a hosted **help centre** (knowledge base). A business signs up,
+ProductFolder is a hosted **help centre** (knowledge base). A business signs up,
 and its customers read help articles at an address like
-`multinudge.gethelpfolder.com/docs`, in the business's own colours, logo and
+`multinudge.productfolder.com/docs`, in the business's own colours, logo and
 navigation. The business's team writes and publishes those articles from a
 console in the app.
 
@@ -15,14 +15,14 @@ from Featurebase.
 > is **not on the public internet yet**. The staging and production hosting is
 > set up as scripts (Cloudflare Workers), but the deploy waits on the Supabase
 > projects, DNS and a few other items listed in [roadmap.md](roadmap.md). The
-> planned addresses are `staging.gethelpfolder.com` (staging),
-> `gethelpfolder.com` (the app) and `<site>.gethelpfolder.com` (help centres).
+> planned addresses are `staging.productfolder.com` (staging),
+> `productfolder.com` (the app) and `<site>.productfolder.com` (help centres).
 
 There are three kinds of people on the website:
 
 | Who | What they do | Where |
 | --- | --- | --- |
-| **Reader** | Reads and searches a help centre. No account needed. | `<site>.gethelpfolder.com/docs` |
+| **Reader** | Reads and searches a help centre. No account needed. | `<site>.productfolder.com/docs` |
 | **Writer / team member** | Writes articles, organises collections, sets the look of the help centre. | The app, under **Help sites** |
 | **Account owner** | Signs up, runs the team, invites writers, handles billing. | The app |
 
@@ -32,8 +32,8 @@ There are three kinds of people on the website:
 
 ### 1.1 Each help centre has its own web address
 
-- Every help centre lives on its own subdomain: `acme.gethelpfolder.com`.
-- Opening the bare address (`acme.gethelpfolder.com`) takes the reader to the
+- Every help centre lives on its own subdomain: `acme.productfolder.com`.
+- Opening the bare address (`acme.productfolder.com`) takes the reader to the
   help centre home at `/docs`.
 - A help-centre address only ever shows the help centre. Sign-in, the console
   and other app pages are not reachable there.
@@ -160,7 +160,7 @@ The **Collections** dialog on the articles page:
 `/home/<team>/sites/<site>/theme`
 
 - **Import from your existing site**: paste the business's own website address
-  and click **Extract**. Helpfolder reads that page and suggests a colour
+  and click **Extract**. ProductFolder reads that page and suggests a colour
   theme, a logo and navigation/footer links, shown in a preview next to the
   current look.
   - **Use these** copies the suggestions into the forms below; nothing is saved
@@ -204,7 +204,7 @@ These come with the Makerkit base the product is built on.
 - **Members and invitations**: invite people by email, assign roles, accept an
   invitation through a join link.
 - **Billing** pages for personal and team accounts (Stripe). Product pricing
-  for Helpfolder itself is not defined yet.
+  for ProductFolder itself is not defined yet.
 - **Light / dark mode** toggle in the app.
 - **Super-admin** area for the platform operator to look up accounts.
 
@@ -213,7 +213,7 @@ These come with the Makerkit base the product is built on.
 - Home, pricing, FAQ, contact, blog, changelog, and the cookie, privacy and
   terms pages exist, mostly with the base template's content.
 - The app's `/docs` link currently sends visitors to the home page, until
-  Helpfolder's own guide is published.
+  ProductFolder's own guide is published.
 
 ---
 

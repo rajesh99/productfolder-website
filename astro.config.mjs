@@ -6,8 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: set to the production domain before deploying.
-  site: 'https://www.example.com',
+  site: 'https://productfolder.com',
   output: 'server',
   adapter: cloudflare({
     platformProxy: {

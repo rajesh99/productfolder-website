@@ -1,4 +1,4 @@
-# Productfolder
+# ProductFolder
 
 Astro 5 + Tailwind CSS 4 site deployed to Cloudflare Workers, using the same
 stack and theme as the MultiNudge website (Inter, indigo palette).

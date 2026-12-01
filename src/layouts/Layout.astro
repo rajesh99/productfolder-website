@@ -18,7 +18,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://www.example.com');
+const site = Astro.site ?? new URL('https://www.productfolder.com');
 const canonicalUrl = new URL(Astro.url.pathname, site).href;
 const ogImage = image ? new URL(image, site).href : undefined;
 ---
