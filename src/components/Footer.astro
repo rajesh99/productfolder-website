@@ -1,0 +1,38 @@
+---
+import Logo from "@/components/Logo.astro";
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME } from "@/config/site";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Features", href: "/#features" },
+  { label: "Roadmap", href: "/roadmap" },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="w-full bg-[#f7f7fb]" role="contentinfo">
+  <div class="max-w-6xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="flex flex-col gap-4 md:col-span-2">
+      <Logo />
+      <p class="text-sm text-gray-500 leading-relaxed max-w-sm">{SITE_DESCRIPTION}</p>
+      <a href={`mailto:${CONTACT_EMAIL}`} class="text-sm font-medium text-indigo-600 hover:underline">{CONTACT_EMAIL}</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-gray-900">Product</h2>
+      <ul class="flex flex-col gap-2">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-gray-500 hover:text-gray-900 transition-colors duration-150">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-gray-200/70">
+    <p class="max-w-6xl mx-auto px-6 py-6 text-xs text-gray-400">© {year} {SITE_NAME}. All rights reserved.</p>
+  </div>
+</footer>

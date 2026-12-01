@@ -1,0 +1,295 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { APP_SIGN_UP_URL, CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/config/site";
+import Layout from "@/layouts/Layout.astro";
+
+export const prerender = true;
+
+const steps = ["Bring your brand", "Write your articles", "Preview and publish", "Customers find answers"];
+
+// Icon paths are 24x24 stroke icons.
+const readerFeatures = [
+  {
+    title: "Your own help centre address",
+    body: "Customers go to yourname.gethelpfolder.com and land straight on your help centre. Nothing else from our app shows up there.",
+    icon: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18",
+  },
+  {
+    title: "Search that forgives typos",
+    body: "A search box on every page finds words in titles and article text, highlights the matches, and still finds \"Tally\" when someone types \"taly\".",
+    icon: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35",
+  },
+  {
+    title: "Easy to find your way around",
+    body: "Articles are grouped into collections in the order you choose. Each article has an \"On this page\" contents list, breadcrumbs, a sidebar menu and Previous / Next links.",
+    icon: "M4 6h16M4 12h10M4 18h6",
+  },
+  {
+    title: "Links that never break",
+    body: "Rename an article or move it to a new address and anyone following an old link is sent to the right page automatically.",
+    icon: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71",
+  },
+  {
+    title: "Ready for search engines",
+    body: "Every page has a proper title, a description taken from the article summary and a canonical address, so customers can find answers from Google too.",
+    icon: "M3 3v18h18M7 15l4-4 3 3 5-6",
+  },
+  {
+    title: "Safe by design",
+    body: "Only published articles are ever shown. Scripts and unsafe links can never reach the page, and images come only from your own help centre.",
+    icon: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+  },
+];
+
+const editorFeatures = [
+  {
+    title: "A friendly editor",
+    body: "Headings, bold, italic, links, lists, images and callout boxes from one toolbar. Paste from another page and the content is tidied up for you.",
+  },
+  {
+    title: "Autosave as you type",
+    body: "Your draft saves itself and tells you when it is saving, saved or has unsaved changes. Nothing gets lost.",
+  },
+  {
+    title: "Drop in images",
+    body: "Drag, paste or pick PNG, JPEG, WebP or GIF images. You see upload progress, and publishing waits until every image is in.",
+  },
+  {
+    title: "Preview before readers see it",
+    body: "See the draft exactly as customers will, in your theme. Previews stay private to your team.",
+  },
+  {
+    title: "Publish when you're ready",
+    body: "Keep editing after you publish. Readers see the published version until you publish again, and you can discard changes or unpublish at any time.",
+  },
+  {
+    title: "See status at a glance",
+    body: "Every article shows as Draft, Published or Unpublished changes, with filters by collection and when it was last updated.",
+  },
+];
+
+const brandPoints = [
+  "Paste your website address and we suggest your colours, logo and header and footer links",
+  "Colour pairs that would be hard to read are left at a readable default",
+  "Fine-tune every colour and corner roundness with a live preview",
+  "Your logo, navigation and footer columns on every help centre page",
+];
+
+const teamPoints = [
+  {
+    title: "Invite your team",
+    body: "Invite writers by email. Every team member can write and publish on all of your team's help centres.",
+  },
+  {
+    title: "Your content stays yours",
+    body: "No one outside your team can ever see or change your help centres, drafts or images.",
+  },
+  {
+    title: "Take it offline in one click",
+    body: "Switch the whole help centre off and back on. Articles and drafts are kept while it is offline.",
+  },
+  {
+    title: "Secure sign-in",
+    body: "Email and password sign-in with email verification, password reset and two-factor authentication.",
+  },
+];
+---
+
+<Layout title={`${SITE_NAME} - ${SITE_TAGLINE}`} description={SITE_DESCRIPTION}>
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative w-full flex flex-col items-center text-center px-6 pt-24 pb-20 overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(99,102,241,0.08),transparent)] -z-10"></div>
+
+      <span class="mb-6 inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold tracking-wide uppercase">
+        {SITE_NAME}
+      </span>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-[1.1] tracking-tight max-w-4xl">
+        A help centre that
+        <span class="block mt-1 bg-gradient-to-r from-indigo-600 to-violet-500 bg-clip-text text-transparent">
+          looks like your brand
+        </span>
+      </h1>
+
+      <p class="mt-8 max-w-xl text-lg text-gray-500 leading-relaxed">{SITE_DESCRIPTION}</p>
+
+      <ol class="mt-8 flex flex-wrap items-center justify-center gap-2 text-sm font-medium text-gray-600" aria-label="How it works">
+        {
+          steps.map((step, i) => (
+            <li class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-200 bg-white shadow-sm">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-semibold">{i + 1}</span>
+                {step}
+              </span>
+              {i < steps.length - 1 && (
+                <svg class="hidden sm:block text-gray-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={APP_SIGN_UP_URL}
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white text-base font-semibold rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all duration-150 shadow-lg shadow-indigo-500/20"
+        >
+          Get started
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a
+          href="#features"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-gray-700 text-base font-semibold rounded-xl border border-gray-200 hover:bg-gray-50 active:scale-[0.98] transition-all duration-150"
+        >
+          See what's included
+        </a>
+      </div>
+    </section>
+
+    <!-- For your customers -->
+    <section id="features" class="w-full py-20 px-6 bg-gray-50">
+      <div class="max-w-6xl mx-auto flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="text-sm font-semibold uppercase tracking-wider text-indigo-600">For your customers</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+            Answers your customers can actually find
+          </h2>
+          <p class="text-gray-500 text-lg leading-relaxed">
+            No account, no sign-in. Customers open your help centre, search, and read.
+          </p>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            readerFeatures.map((feature) => (
+              <li class="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-6 sm:p-8">
+                <span class="flex items-center justify-center w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d={feature.icon} />
+                  </svg>
+                </span>
+                <h3 class="text-lg font-bold text-gray-900">{feature.title}</h3>
+                <p class="text-gray-500 leading-relaxed">{feature.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Your brand -->
+    <section id="brand" class="w-full py-20 px-6 bg-white">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="flex flex-col gap-3">
+          <span class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Your brand</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+            Matches your website in minutes
+          </h2>
+          <p class="text-gray-500 text-lg leading-relaxed">
+            Your help centre should feel like part of your product, not a third-party page. Point
+            {SITE_NAME} at your website and it picks up your look for you. Nothing changes until you
+            save.
+          </p>
+        </div>
+        <ul class="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-6 sm:p-8">
+          {
+            brandPoints.map((point) => (
+              <li class="flex items-start gap-3 text-gray-700 leading-relaxed">
+                <span class="shrink-0 mt-1 w-5 h-5 rounded-full bg-emerald-50 flex items-center justify-center">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                {point}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- For your team -->
+    <section id="writing" class="w-full py-20 px-6 bg-gray-50">
+      <div class="max-w-6xl mx-auto flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="text-sm font-semibold uppercase tracking-wider text-indigo-600">For your team</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+            Writing help articles, without the hassle
+          </h2>
+          <p class="text-gray-500 text-lg leading-relaxed">
+            Write, preview and publish from one simple console. Organise articles into collections and
+            put them in the order your customers need.
+          </p>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            editorFeatures.map((feature) => (
+              <li class="flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-6 sm:p-8">
+                <h3 class="text-lg font-bold text-gray-900">{feature.title}</h3>
+                <p class="text-gray-500 leading-relaxed">{feature.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Control and security -->
+    <section id="control" class="w-full py-20 px-6 bg-white">
+      <div class="max-w-6xl mx-auto flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Control</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+            Your team, your content, your call
+          </h2>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+          {
+            teamPoints.map((point) => (
+              <li class="flex flex-col gap-2 border-l-2 border-indigo-100 pl-5">
+                <h3 class="text-lg font-bold text-gray-900">{point.title}</h3>
+                <p class="text-gray-500 leading-relaxed">{point.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="w-full py-20 px-6 bg-gray-50">
+      <div class="max-w-2xl mx-auto flex flex-col items-center gap-5 text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+          We set up your help centre for you
+        </h2>
+        <p class="text-gray-500 text-lg leading-relaxed">
+          Tell us about your business and we'll create your help centre and its address. Your team
+          can start writing straight away.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a
+            href={APP_SIGN_UP_URL}
+            class="inline-flex items-center justify-center gap-2 py-3 px-7 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-500/20 transition-all duration-150 active:scale-[0.98]"
+          >
+            Get started
+          </a>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            class="inline-flex items-center justify-center gap-2 py-3 px-7 rounded-xl text-sm font-semibold border border-gray-200 text-gray-700 hover:bg-white transition-all duration-150"
+          >
+            Talk to us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

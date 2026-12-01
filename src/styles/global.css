@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/*
+  Blog theme tokens - adapted from bookworm-light-astro, mapped to the
+  Productfolder palette (indigo-600 primary, gray scale, Inter via Layout).
+*/
+@theme {
+  --color-primary: #4f46e5;
+  --color-border: #e5e7eb;
+  --color-light: #f9fafb;
+  --color-dark: #111827;
+  --color-text: #4b5563;
+  --color-text-dark: #111827;
+  --color-text-light: #9ca3af;
+
+  /* heading scale (1.2 modular scale from the theme) */
+  --text-h1: 2.986rem;
+  --text-h1-sm: 2.389rem;
+  --text-h2: 2.488rem;
+  --text-h2-sm: 1.991rem;
+  --text-h3: 2.074rem;
+  --text-h3-sm: 1.659rem;
+  --text-h4: 1.728rem;
+  --text-h5: 1.44rem;
+  --text-h6: 1.2rem;
+}
+
+@layer components {
+  /* heading utility classes (class-only port of the theme's base.css -
+     no element selectors, so existing pages are unaffected) */
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    @apply font-bold leading-tight text-dark;
+  }
+
+  .h1 {
+    @apply text-h1-sm md:text-h1;
+  }
+
+  .h2 {
+    @apply text-h2-sm md:text-h2;
+  }
+
+  .h3 {
+    @apply text-h3-sm md:text-h3;
+  }
+
+  .h4 {
+    @apply text-h4;
+  }
+
+  .h5 {
+    @apply text-h5;
+  }
+
+  .h6 {
+    @apply text-h6;
+  }
+
+  /* page heading */
+  .page-heading {
+    @apply mb-20 text-center font-bold leading-10;
+    &:after {
+      @apply mx-auto mt-4 block h-1 w-10 rounded-full bg-primary content-[''];
+    }
+  }
+
+  /* social share */
+  .social-share {
+    @apply space-x-1;
+    li {
+      @apply inline-block;
+      a {
+        @apply block p-3 transition duration-300 hover:text-primary;
+        svg {
+          @apply h-4 w-4;
+        }
+      }
+    }
+  }
+
+  /* post body typography */
+  .content {
+    @apply prose max-w-none prose-headings:font-bold prose-h1:mb-4 prose-h1:text-h1-sm prose-h2:mb-4 prose-h2:mt-4 prose-h2:text-h2-sm prose-h3:mt-4 prose-h3:text-h3-sm prose-h4:mt-4 prose-h5:mb-4 prose-h6:mb-6 prose-blockquote:rounded-lg prose-blockquote:border-primary prose-blockquote:bg-light prose-blockquote:px-7 prose-blockquote:py-3 prose-blockquote:text-lg prose-blockquote:leading-8 prose-pre:px-6 prose-pre:py-5 md:prose-h1:text-h1 md:prose-h2:text-h2 md:prose-h3:text-h3;
+    @apply prose-a:text-primary prose-a:transition prose-a:duration-200 prose-a:hover:text-dark;
+    @apply prose-img:rounded-lg;
+    @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-lg prose-table:before:absolute prose-table:before:left-0 prose-table:before:top-0 prose-table:before:h-full prose-table:before:w-full prose-table:before:rounded-[inherit] prose-table:before:border prose-table:before:border-border prose-table:before:content-[""];
+    @apply prose-thead:border-border prose-thead:bg-light;
+    @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-[18px] prose-th:text-text-dark;
+    @apply prose-tr:border-border;
+    @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px];
+  }
+}
